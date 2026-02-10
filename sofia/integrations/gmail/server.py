@@ -584,9 +584,10 @@ def calendar_delete_event(
 
 
 def main():
-    gmail_service()
     if len(sys.argv) > 1 and sys.argv[1] == "auth":
-                  # runs OAuth, saves token.json
+        # runs OAuth, saves token.json
+        gmail_service()
+        calendar_service()
         print("OAuth finished. Run without 'auth' to start MCP server.")
     else:
         server.run()               # speaks MCP on stdin/stdout

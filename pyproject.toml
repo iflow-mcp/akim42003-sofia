@@ -1,0 +1,51 @@
+[project]
+name = "iflow-mcp_akim42003-sofia"
+version = "0.1.0"
+description = "SOFIA Gmail & Calendar MCP Server - A Model Context Protocol server for Google services integration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Alex Kim", email = "akim42003@gmail.com"}
+]
+maintainers = [
+    {name = "iFlow MCP", email = "iflow@alibaba-inc.com"}
+]
+keywords = ["mcp", "gmail", "calendar", "google", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Email",
+    "Topic :: Office/Business :: Scheduling",
+]
+
+dependencies = [
+    "fastmcp>=0.1.0",
+    "google-auth<3,>=2",
+    "google-auth-oauthlib",
+    "google-api-python-client",
+    "dateparser",
+    "pyyaml",
+]
+
+[project.scripts]
+sofia-gmail = "sofia.integrations.gmail.server:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/akim42003-sofia"
+Repository = "https://github.com/iflow-mcp/akim42003-sofia"
+Issues = "https://github.com/iflow-mcp/akim42003-sofia/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sofia"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["sofia"]
